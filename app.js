@@ -34,8 +34,10 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('progress').innerText = `${done}/30 completed`;
   };
 
-  document.getElementById('themeBtn').onclick = () =>
-    document.body.classList.toggle('dark');
+  const themeBtn = document.getElementById('themeBtn');
+  if (themeBtn) {
+    themeBtn.onclick = () => document.body.classList.toggle('dark');
+  }
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js');
